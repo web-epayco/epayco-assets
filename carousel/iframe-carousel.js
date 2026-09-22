@@ -117,8 +117,18 @@
     let timer = null;
     let isAnimating = false;
 
+    /* El carrusel se empotra en paginas que lo esconden y lo vuelven a mostrar
+       (el filtro por categorias de /recursos-graficos/). En un contenedor con
+       display:none las transiciones CSS no corren, asi que "transitionend" no
+       llega nunca: sin la red de seguridad de abajo isAnimating se quedaba en
+       true para siempre y el carrusel no volvia a moverse al mostrarlo. */
+    const estaVisible = () => root.offsetParent !== null && root.getBoundingClientRect().width > 0;
+
     const slide = (dir) => {
       if (isAnimating || track.children.length <= visibleItems) {
+        return;
+      }
+      if (!estaVisible()) {
         return;
       }
       isAnimating = true;
@@ -126,7 +136,13 @@
       track.style.transition = "transform 380ms ease";
       track.style.transform = `translateX(${direction * stepPercent}%)`;
 
+      let terminado = false;
       const onTransitionEnd = () => {
+        if (terminado) {
+          return;
+        }
+        terminado = true;
+        clearTimeout(reserva);
         track.removeEventListener("transitionend", onTransitionEnd);
         if (dir === "next") {
           track.append(track.firstElementChild);
@@ -139,6 +155,7 @@
         isAnimating = false;
       };
 
+      const reserva = setTimeout(onTransitionEnd, 600);
       track.addEventListener("transitionend", onTransitionEnd, { once: true });
     };
 
