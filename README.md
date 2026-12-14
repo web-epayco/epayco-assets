@@ -1,77 +1,21 @@
 # epayco-assets
 Recursos graficos de ePayco.
 
-## Carouseles embebibles (GitHub Pages)
+## Carrusel de medios de pago (iframe)
 
-Se agrego una pagina lista para iframe en:
-
-- `carousel/index.html`
-
-Esta pagina renderiza dos carouseles:
-
-- Version para fondo claro
-- Version para fondo oscuro
-- Usa marcos SVG oficiales:
-  - `carousel/frames/container_carousel_blanco.svg` (logos oscuros para fondos claros)
-  - `carousel/frames/container_carousel_oscuro.svg` (logos claros para fondos oscuros)
-
-### Como insertar en cualquier plataforma
-
-Usa un iframe apuntando a tu GitHub Pages:
+`carousel/` sirve el carrusel de medios de pago de Davipay para insertar con un iframe en cualquier sitio:
 
 ```html
-<iframe
-  src="https://TU-USUARIO.github.io/epayco-assets/carousel/?view=both&branch=main"
-  width="100%"
-  height="170"
-  style="border:0;overflow:hidden"
-  loading="lazy"
-  referrerpolicy="no-referrer"
-></iframe>
+<iframe src="https://web-epayco.github.io/epayco-assets/carousel/?tema=claro"
+  title="Medios de pago aceptados con Davipay" width="100%" height="68"
+  style="border:0;overflow:hidden" loading="lazy"></iframe>
 ```
 
-Tambien puedes usar:
+- `?tema=claro` para fondos claros y `?tema=oscuro` para fondos oscuros. El fondo es transparente.
+- Una sola página sin dependencias (CSS y JS en línea) y los logos en `carousel/logos/claro` y `carousel/logos/oscuro`.
+- Tiene botón de pausa, se detiene con el cursor o el foco encima y queda quieto con «reducir movimiento».
+- Los códigos del carrusel anterior siguen funcionando: sin `tema` se lee `view=light|dark|both`
+  (por defecto `both`) y cada carrusel va sobre su panel blanco u oscuro. El contenido se centra en el alto del iframe.
 
-- `view=light` (solo claro)
-- `view=dark` (solo oscuro)
-- `view=both` (ambos, por defecto)
-
-### Carga automatica de logos
-
-El carrusel consulta GitHub API y lista automaticamente los archivos de:
-
-- `carousel/logos/light`
-- `carousel/logos/dark`
-
-Estructura recomendada:
-
-- `carousel/index.html` (pagina embebible en iframe)
-- `carousel/iframe-carousel.js` (logica de carga y animacion)
-- `carousel/iframe-carousel.css` (estilos)
-- `carousel/frames/container_carousel_blanco.svg` (marco para fondo claro)
-- `carousel/frames/container_carousel_oscuro.svg` (marco para fondo oscuro)
-- `carousel/logos/light` (logos oscuros)
-- `carousel/logos/dark` (logos claros)
-
-Formatos soportados: `.svg`, `.png`, `.jpg`, `.jpeg`, `.webp`.
-
-Para publicar nuevos logos solo debes:
-
-1. Subir archivos a esas carpetas
-2. Hacer push a `main`
-3. GitHub Pages los mostrara sin tocar codigo del carrusel
-
-### Parametros avanzados
-
-Puedes sobreescribir rutas y datos del repo con query params:
-
-- `owner`
-- `repo`
-- `branch`
-- `lightPath`
-- `darkPath`
-- `refresh` (minutos para recargar logos, por defecto 10)
-
-Ejemplo:
-
-`.../carousel/?view=both&owner=TU-USUARIO&repo=epayco-assets&branch=main&lightPath=carousel/logos/light&darkPath=carousel/logos/dark`
+Los archivos se generan desde el repo del sitio (`recursos-graficos-v3/carrusel/armar.py`), a partir de la pieza
+«logos de medios de pago extendidos». Para cambiar un logo, regenerarlos allá y copiar `out/` a `carousel/`.

@@ -1,47 +1,102 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ePayco - Carouseles Métodos de Pago</title>
-    <link rel="stylesheet" href="./iframe-carousel.css" />
-  </head>
-  <body>
-    <main class="embed-page">
-      <section class="carousel-block" data-theme="light" id="block-light">
-        <div class="ep-carousel" data-carousel data-source-type="light">
-          <img class="ep-carousel__frame" src="./frames/container_carousel_blanco.svg" alt="" aria-hidden="true" />
-          <div class="ep-carousel__viewport">
-            <button class="ep-carousel__nav" data-dir="prev" type="button" aria-label="Anterior">
-              &#8249;
-            </button>
-            <div class="ep-carousel__track-wrap">
-              <ul class="ep-carousel__track" aria-live="polite"></ul>
-            </div>
-            <button class="ep-carousel__nav" data-dir="next" type="button" aria-label="Siguiente">
-              &#8250;
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="carousel-block" data-theme="dark" id="block-dark">
-        <div class="ep-carousel" data-carousel data-source-type="dark">
-          <img class="ep-carousel__frame" src="./frames/container_carousel_oscuro.svg" alt="" aria-hidden="true" />
-          <div class="ep-carousel__viewport">
-            <button class="ep-carousel__nav" data-dir="prev" type="button" aria-label="Anterior">
-              &#8249;
-            </button>
-            <div class="ep-carousel__track-wrap">
-              <ul class="ep-carousel__track" aria-live="polite"></ul>
-            </div>
-            <button class="ep-carousel__nav" data-dir="next" type="button" aria-label="Siguiente">
-              &#8250;
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-    <script src="./iframe-carousel.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Medios de pago aceptados con Davipay</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;overflow:hidden}
+body{font-family:'Davivienda',system-ui,sans-serif;padding:2px;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:8px}
+.cm-panel{min-width:0}
+.cm-panel{border-radius:12px;padding:6px 10px 8px;background:#FFFFFF}
+.cm-panel.oscuro{background:#1D1D1D}
+.cm{--borde:#5C5C5C;--foco:#D20A15;--btn:rgba(29,29,29,.08);--btn-ic:#1D1D1D;
+  position:relative;border:1.5px solid var(--borde);border-radius:12px;padding:4px 0 10px;width:100%;max-width:440px;margin:0 auto;min-width:0}
+.cm.oscuro{--borde:#FFFFFF;--foco:#FFFFFF;--btn:rgba(255,255,255,.14);--btn-ic:#FFFFFF}
+.cm legend{margin-left:12px;padding:0 6px;line-height:0}
+.cm legend svg{display:block;width:68px;height:13px}
+.cm-fila{display:flex;align-items:center;gap:6px;padding:0 8px 0 10px}
+.cm-ventana{flex:1;min-width:0;overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);
+          mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.cm-pista{display:flex;width:max-content;animation:cm-mover var(--dur,32s) linear infinite}
+.cm ul{display:flex;gap:10px;list-style:none;padding-right:10px}
+.cm li{flex:none;height:34px;display:grid;place-items:center}
+.cm li img{display:block;height:34px;width:auto}
+@keyframes cm-mover{to{transform:translateX(-50%)}}
+.cm.en-pausa .cm-pista,.cm:hover .cm-pista,.cm:focus-within .cm-pista{animation-play-state:paused}
+.cm button{flex:none;width:32px;height:32px;border:0;border-radius:4px;background:var(--btn);color:var(--btn-ic);
+  display:grid;place-items:center;cursor:pointer}
+.cm button svg{width:16px;height:16px;fill:currentColor}
+.cm button:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.cm .cm-play,.cm.en-pausa .cm-pause{display:none}
+.cm.en-pausa .cm-play{display:block}
+.cm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .cm-pista{animation:none}
+  .cm-pista ul+ul,.cm button{display:none}
+  .cm-ventana{overflow-x:auto;scrollbar-width:none;-webkit-mask:none;mask:none}
+}
+</style>
+</head>
+<body>
+<fieldset class="cm">
+  <legend><svg role="img" aria-label="Davipay" width="68" height="13" viewBox="0 0 105.751 19.9216" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<path d="M17.77 2.38344C12.6526 -0.789792 4.0962 -0.219326 1.23158 0.823687C0.030866 1.26121 -0.197797 2.17275 0.144556 2.79071C0.439783 3.32376 1.19637 3.56325 2.21848 3.17102C3.41369 2.76998 5.32093 2.56552 6.61314 2.50868C8.43365 2.42855 10.3077 2.61027 12.499 3.08887C15.558 3.75744 18.6206 5.9456 18.6206 8.43834C18.3993 14.6462 8.71439 14.7789 4.84655 14.1204L4.85077 6.39926C4.85077 4.5584 2.10846 4.54318 2.10846 6.38385V14.1485C2.10846 15.7095 3.04126 16.2719 4.26545 16.5153C6.3821 16.9365 13.2383 17.513 17.7258 14.7841C19.8096 13.517 21.7675 11.4636 21.7675 8.47776C21.7675 5.73619 19.8784 3.69069 17.7702 2.38344H17.77Z" fill="#ED1C27"/>
+<path d="M34.3995 0.0995844C29.5884 0.00313139 23.4411 10.8745 21.8108 14.4762C20.9045 16.4836 23.7758 17.9131 24.6834 15.9058C26.1961 12.5571 31.3602 3.21762 34.4246 3.21762C37.4891 3.21762 42.5988 12.5572 44.1156 15.9058C45.0231 17.9131 47.893 16.4834 46.9854 14.4762C45.355 10.8745 39.2093 0.00331476 34.3995 0.0995844Z" fill="#ED1C27"/>
+<path d="M65.6122 1.06834C64.0966 4.41705 58.934 13.7552 55.8695 13.7552C52.805 13.7552 47.6926 4.41705 46.1785 1.06834C45.271 -0.940306 42.4013 0.489251 43.3088 2.49789C44.9391 6.0982 51.0848 16.9695 55.8974 16.8731C60.7057 16.9695 66.853 6.0982 68.4832 2.49789C69.3907 0.489251 66.5182 -0.940306 65.612 1.06834H65.6122Z" fill="#ED1C27"/>
+<path d="M70.7931 1.73911L70.7946 15.3085C70.7946 17.3423 73.8717 17.4206 73.8717 15.3868V1.7767C73.8717 -0.377356 70.7931 -0.36342 70.7931 1.73911Z" fill="#ED1C27"/>
+</g>
+<g>
+<path d="M78.1107 8.62487H79.6927C79.9587 8.95934 80.21 9.56758 80.4023 10.1909C80.7423 9.20249 81.5997 8.45746 82.9895 8.45746C84.6305 8.45746 85.902 9.44564 85.902 12.2585C85.902 15.4666 84.1574 16.8351 81.7475 16.8351C81.4075 16.8351 81.0676 16.8047 80.7274 16.7592V19.9216H78.2141V11.9393C78.2141 11.164 78.1993 10.0084 78.1107 8.62487ZM81.6588 14.8131C82.7232 14.8131 83.4032 14.296 83.4032 12.578C83.4032 11.2551 82.9449 10.7687 82.0431 10.7687C81.2596 10.7687 80.7272 11.3617 80.7272 12.1979V14.7218C81.0674 14.7825 81.363 14.8131 81.6588 14.8131Z" fill="#BCC5CC"/>
+<path d="M91.1803 15.3146C90.6923 16.3332 89.7166 16.8351 88.7409 16.8351C87.5138 16.8351 86.5676 16.166 86.5676 14.7672C86.5676 12.304 89.214 12.4258 90.8403 11.8175C90.6923 10.9509 89.9975 10.6924 89.0809 10.6924C88.4009 10.6924 87.6616 10.7989 86.9224 10.966V8.76129C87.7947 8.57884 88.6817 8.45726 89.4949 8.45726C91.6239 8.45726 93.25 9.26299 93.25 11.8934V13.7939C93.25 14.5542 93.25 15.4208 93.4126 16.6675H91.8899C91.6239 16.333 91.3725 15.877 91.1803 15.3142V15.3146ZM89.6724 14.9953C90.2048 14.9953 90.87 14.4936 90.87 13.3685V13.1556C89.8795 13.5357 88.9923 13.4294 88.9923 14.3112C88.9923 14.7674 89.2732 14.9953 89.6724 14.9953Z" fill="#BCC5CC"/>
+<path d="M96.3279 16.5595C95.4851 14.5081 94.406 11.1152 93.7258 8.4624H96.313C96.6532 10.3748 97.1114 12.3643 97.5845 14.2461C98.0281 12.3491 98.4419 10.375 98.7821 8.4624H101.369C100.822 10.7604 99.9944 13.2898 99.1369 15.5724C98.5456 17.1918 97.9098 18.7031 97.348 19.9216H94.8198C95.3965 18.7185 95.8696 17.6544 96.3279 16.5595Z" fill="#BCC5CC"/>
+</g>
+<path d="M104.318 5.60052C104.84 6.53626 103.826 10.4945 103.263 11.8648C102.927 12.6869 104.107 13.0435 104.444 12.2208C105.048 10.7465 106.538 5.96763 105.226 4.70732C103.967 3.39439 99.1872 4.88299 97.7108 5.48445C96.8897 5.8224 97.2443 7.00184 98.0673 6.66627C99.4378 6.10479 103.499 4.78085 104.318 5.6007V5.60052Z" fill="#ED1C27"/>
+</g>
+</svg>
+</legend>
+  <div class="cm-fila">
+    <div class="cm-ventana">
+      <div class="cm-pista">
+        <ul aria-label="Medios de pago aceptados"><li><img data-src="visa.webp" width="32" height="34" alt="Visa"></li><li><img data-src="mastercard.webp" width="32" height="34" alt="Mastercard"></li><li><img data-src="american-express.webp" width="33" height="34" alt="American Express"></li><li><img data-src="diners-club.webp" width="32" height="34" alt="Diners Club"></li><li><img data-src="codensa.webp" width="33" height="34" alt="Codensa"></li><li><img data-src="pse.webp" width="32" height="34" alt="PSE"></li><li><img data-src="davivienda.webp" width="32" height="34" alt="Davivienda"></li><li><img data-src="daviplata.webp" width="32" height="34" alt="DaviPlata"></li><li><img data-src="bancolombia.webp" width="32" height="34" alt="Bancolombia"></li><li><img data-src="efecty.webp" width="32" height="34" alt="Efecty"></li><li><img data-src="gana.webp" width="32" height="34" alt="Gana"></li><li><img data-src="puntored.webp" width="32" height="34" alt="Puntored"></li><li><img data-src="servi.webp" width="32" height="34" alt="Servi"></li><li><img data-src="safetypay.webp" width="33" height="34" alt="SafetyPay"></li></ul>
+        <ul aria-hidden="true"><li><img data-src="visa.webp" width="32" height="34" alt=""></li><li><img data-src="mastercard.webp" width="32" height="34" alt=""></li><li><img data-src="american-express.webp" width="33" height="34" alt=""></li><li><img data-src="diners-club.webp" width="32" height="34" alt=""></li><li><img data-src="codensa.webp" width="33" height="34" alt=""></li><li><img data-src="pse.webp" width="32" height="34" alt=""></li><li><img data-src="davivienda.webp" width="32" height="34" alt=""></li><li><img data-src="daviplata.webp" width="32" height="34" alt=""></li><li><img data-src="bancolombia.webp" width="32" height="34" alt=""></li><li><img data-src="efecty.webp" width="32" height="34" alt=""></li><li><img data-src="gana.webp" width="32" height="34" alt=""></li><li><img data-src="puntored.webp" width="32" height="34" alt=""></li><li><img data-src="servi.webp" width="32" height="34" alt=""></li><li><img data-src="safetypay.webp" width="33" height="34" alt=""></li></ul>
+      </div>
+    </div>
+    <button type="button" aria-pressed="false"><span class="cm-pause"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></svg></span><span class="cm-play"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg></span><span class="cm-vh">Pausar el movimiento de los logos</span></button>
+  </div>
+</fieldset>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), base=document.querySelector('.cm'), lista=[];
+  if(q.has('tema')){
+    if(q.get('tema')==='oscuro') base.classList.add('oscuro');
+    lista=[base];
+  }else{
+    /* códigos del carrusel anterior: ?view=light|dark|both, cada uno sobre su panel */
+    var v=q.get('view')||'both', temas=v==='light'?['claro']:v==='dark'?['oscuro']:['claro','oscuro'];
+    temas.forEach(function(t,n){
+      var c=n?base.cloneNode(true):base, panel=document.createElement('div');
+      panel.className='cm-panel'+(t==='oscuro'?' oscuro':'');
+      if(t==='oscuro') c.classList.add('oscuro');
+      if(n) c.querySelector('ul').setAttribute('aria-hidden','true');
+      document.body.insertBefore(panel,n?null:base); panel.appendChild(c); lista.push(c);
+    });
+  }
+  lista.forEach(function(c){
+    var b=c.querySelector('button'), t=c.classList.contains('oscuro')?'oscuro':'claro';
+    c.querySelectorAll('img[data-src]').forEach(function(i){ i.src='logos/'+t+'/'+i.getAttribute('data-src'); });
+    b.addEventListener('click',function(){
+      var p=c.classList.toggle('en-pausa');
+      b.setAttribute('aria-pressed',p);
+      b.querySelector('.cm-vh').textContent=p?'Reanudar el movimiento de los logos':'Pausar el movimiento de los logos';
+    });
+  });
+})();
+</script>
+</body>
 </html>
